@@ -3,9 +3,9 @@
     --bg: #080611;
     --panel: #100d20;
     --panel2: #17112b;
-    --purple: #a875ff;
+    --purple: #8047e2;
     --purple2: #713be6;
-    --pink: #e2b7ff;
+    --pink: #8c1fd4;
     --text: #f7f3ff;
     --muted: #aaa0bd;
     --line: rgba(190, 151, 255, .19);
@@ -61,13 +61,13 @@ body:before {
 }
 
 .ambient-one {
-    background: #782cff;
+    background: #9a12fb;
     top: 10%;
     left: -240px
 }
 
 .ambient-two {
-    background: #4b20c9;
+    background: #9d24f9;
     right: -250px;
     top: 55%
 }
