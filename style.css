@@ -1,4 +1,4 @@
-/* Mari's personal portfolio — edit colors and layout here */
+/* Yan's personal portfolio — edit colors and layout here */
 :root {
     --bg: #080611;
     --panel: #100d20;
@@ -10,8 +10,24 @@
     --muted: #aaa0bd;
     --line: rgba(190, 151, 255, .19);
     --glow: rgba(127, 67, 255, .28);
+    --ambient-opacity: .15;
+    --accent-text: #fff;
+    --surface-gradient: linear-gradient(145deg, var(--panel2), var(--panel));
     --font: 'Manrope', sans-serif;
     --display: 'Space Grotesk', sans-serif
+}
+
+:root[data-theme="light"] {
+    --bg: #f7f3fc;
+    --panel: #ffffff;
+    --panel2: #eee8f7;
+    --purple: #7443c5;
+    --purple2: #6231ad;
+    --pink: #9b3dbd;
+    --text: #241735;
+    --muted: #685d78;
+    --line: rgba(92, 65, 125, .16);
+    --glow: rgba(127, 67, 255, .16)
 }
 
 * {
@@ -44,7 +60,7 @@ body:before {
     inset: 0;
     pointer-events: none;
     z-index: -2;
-    background-image: radial-gradient(rgba(255, 255, 255, .23) .7px, transparent .8px);
+    background-image: radial-gradient(var(--line) .7px, transparent .8px);
     background-size: 42px 42px;
     opacity: .14
 }
@@ -55,19 +71,19 @@ body:before {
     height: 440px;
     border-radius: 50%;
     filter: blur(100px);
-    opacity: .15;
+    opacity: var(--ambient-opacity);
     pointer-events: none;
     z-index: -1
 }
 
 .ambient-one {
-    background: #9a12fb;
+    background: var(--purple);
     top: 10%;
     left: -240px
 }
 
 .ambient-two {
-    background: #9d24f9;
+    background: var(--purple2);
     right: -250px;
     top: 55%
 }
@@ -88,7 +104,7 @@ body:before {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(8, 6, 17, .83);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
     backdrop-filter: blur(18px)
 }
 
@@ -107,16 +123,16 @@ body:before {
     place-items: center;
     width: 34px;
     height: 34px;
-    border: 1px solid #9e6bff;
+    border: 1px solid var(--purple);
     border-radius: 10px;
-    color: #c6a1ff;
+    color: var(--purple);
     font-size: 17px;
-    background: #21143a
+    background: var(--panel2)
 }
 
 .brand-sub {
     display: block;
-    color: #827895;
+    color: var(--muted);
     font: 9px var(--font);
     letter-spacing: 1.3px;
     margin-top: 3px
@@ -129,14 +145,14 @@ body:before {
 
 .nav-link {
     font-size: 12px;
-    color: #aaa0bd;
+    color: var(--muted);
     text-decoration: none;
     transition: .2s
 }
 
 .nav-link:hover,
 .nav-link.active {
-    color: #fff
+    color: var(--text)
 }
 
 .nav-link.active:after {
@@ -150,18 +166,41 @@ body:before {
 }
 
 .header-cta {
-    border: 1px solid #7c52b9;
+    border: 1px solid var(--purple);
     border-radius: 30px;
     padding: 9px 17px;
-    color: #e6d5ff;
+    color: var(--text);
     text-decoration: none;
     font-size: 12px;
-    background: #211438
+    background: var(--panel2)
 }
 
 .header-cta span,
 .button span {
     margin-left: 10px
+}
+
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin-left: 20px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--panel);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform .2s, background .2s
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px)
+}
+
+.theme-icon {
+    font-size: 17px;
+    line-height: 1
 }
 
 .menu-toggle {
@@ -180,7 +219,7 @@ body:before {
 .eyebrow {
     font-size: 10px;
     letter-spacing: 2px;
-    color: #b9a4e4;
+    color: var(--purple);
     font-weight: 600
 }
 
@@ -188,10 +227,10 @@ body:before {
     display: inline-block;
     width: 6px;
     height: 6px;
-    background: #b98cff;
+    background: var(--purple);
     border-radius: 50%;
     margin-right: 8px;
-    box-shadow: 0 0 12px #a875ff
+    box-shadow: 0 0 12px var(--purple)
 }
 
 .hero h1,
@@ -204,7 +243,7 @@ body:before {
 }
 
 .gradient-text {
-    background: linear-gradient(105deg, #f2eaff 0%, #bb8cff 42%, #7844d7 100%);
+    background: linear-gradient(105deg, var(--text) 0%, var(--purple) 42%, var(--purple2) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent
@@ -239,20 +278,20 @@ body:before {
 }
 
 .button-primary {
-    background: linear-gradient(110deg, #8c54ed, #5626b7);
-    color: white;
+    background: linear-gradient(110deg, var(--purple), var(--purple2));
+    color: var(--accent-text);
     box-shadow: 0 7px 28px rgba(103, 49, 205, .25);
     transition: transform .2s, box-shadow .2s
 }
 
 .button-primary:hover {
     transform: translateY(-3px);
-    box-shadow: 0 12px 32px rgba(103, 49, 205, .4)
+    box-shadow: 0 12px 32px rgba(110, 54, 214, 0.4)
 }
 
 .text-link {
     font-size: 12px;
-    color: #c5b7db;
+    color: var(--muted);
     text-decoration: none
 }
 
@@ -271,14 +310,14 @@ body:before {
     position: absolute;
     width: 310px;
     height: 310px;
-    background: #722cff;
+    background: var(--purple);
     filter: blur(90px);
     opacity: .28
 }
 
 .orbit {
     position: absolute;
-    border: 1px solid rgba(174, 126, 255, .3);
+    border: 1px solid var(--line);
     border-radius: 50%;
     transform: rotate(-25deg)
 }
@@ -299,10 +338,10 @@ body:before {
     display: block;
     width: 330px;
     height: 330px;
-    border: 1px solid rgba(197, 157, 255, .55);
+    border: 1px solid var(--line);
     padding: 8px;
     border-radius: 47% 53% 57% 43% / 50% 42% 58% 50%;
-    background: linear-gradient(160deg, rgba(161, 111, 255, .22), rgba(17, 10, 34, .8));
+    background: linear-gradient(160deg, var(--glow), var(--panel));
     box-shadow: 0 0 65px var(--glow);
     overflow: hidden;
     color: inherit;
@@ -437,7 +476,7 @@ body:before {
 
 .large-copy {
     font: 500 23px/1.45 var(--display);
-    color: #e9e0f7
+    color: var(--text)
 }
 
 .about-text p:not(.large-copy) {
@@ -451,9 +490,9 @@ body:before {
     border: 1px solid var(--line);
     border-radius: 25px;
     padding: 8px 13px;
-    color: #c9b5e8;
+    color: var(--muted);
     font-size: 11px;
-    background: #120d21
+    background: var(--panel)
 }
 
 .timeline {
@@ -469,7 +508,7 @@ body:before {
     top: 8px;
     bottom: 8px;
     width: 1px;
-    background: linear-gradient(#9d70e8, rgba(157, 112, 232, .1));
+    background: linear-gradient(var(--purple), transparent);
     z-index: 0
 }
 
@@ -485,21 +524,21 @@ body:before {
 .timeline-year {
     text-align: right;
     font-size: 11px;
-    color: #a18cbf;
+    color: var(--muted);
     padding-top: 24px
 }
 
 .timeline-card {
     position: relative;
     border: 1px solid var(--line);
-    background: linear-gradient(110deg, #110d20, #100b1c);
+    background: linear-gradient(110deg, var(--panel), var(--bg));
     padding: 21px 24px;
     border-radius: 13px;
     transition: .25s
 }
 
 .timeline-card:hover {
-    border-color: #7d57b8;
+    border-color: var(--purple);
     transform: translateX(4px)
 }
 
@@ -509,10 +548,10 @@ body:before {
     top: 26px;
     width: 14px;
     height: 14px;
-    border: 3px solid #090611;
-    background: #9e72e8;
+    border: 3px solid var(--bg);
+    background: var(--purple);
     border-radius: 50%;
-    box-shadow: 0 0 14px #8b51dd
+    box-shadow: 0 0 14px var(--glow)
 }
 
 .timeline-card h3 {
@@ -528,16 +567,16 @@ body:before {
 
 .achievement {
     display: inline-block;
-    color: #cbb1ff;
-    background: #25163e;
+    color: var(--purple);
+    background: var(--panel2);
     padding: 7px 10px;
     border-radius: 20px;
     font-size: 10px
 }
 
 .current .timeline-card {
-    border-color: #7951b4;
-    background: linear-gradient(100deg, #1b1230, #100b1c)
+    border-color: var(--purple);
+    background: linear-gradient(100deg, var(--panel2), var(--panel))
 }
 
 .polaroid-gallery {
@@ -578,13 +617,13 @@ body:before {
     padding: 25px 22px;
     border: 1px solid var(--line);
     border-radius: 15px;
-    background: linear-gradient(145deg, #17102a, #0e0a19);
+    background: var(--surface-gradient);
     transition: .25s
 }
 
 .interest-card:hover {
     transform: translateY(-5px);
-    border-color: #7953b2
+    border-color: var(--purple)
 }
 
 .interest-symbol {
@@ -592,9 +631,9 @@ body:before {
     place-items: center;
     width: 40px;
     height: 40px;
-    border: 1px solid #64438f;
+    border: 1px solid var(--line);
     border-radius: 12px;
-    color: #c09aff;
+    color: var(--purple);
     font-size: 20px
 }
 
@@ -619,7 +658,7 @@ body:before {
     align-items: center;
     overflow: hidden;
     position: relative;
-    background: radial-gradient(ellipse at 80% 50%, rgba(107, 47, 206, .22), transparent 45%), linear-gradient(110deg, #120d22, #0e0919)
+    background: radial-gradient(ellipse at 80% 50%, var(--glow), transparent 45%), linear-gradient(110deg, var(--panel), var(--bg))
 }
 
 .future-copy {
@@ -675,7 +714,7 @@ body:before {
     padding: 65px 25px;
     position: relative;
     overflow: hidden;
-    background: radial-gradient(ellipse at 50% 100%, #48217a44, transparent 60%)
+    background: radial-gradient(ellipse at 50% 100%, var(--glow), transparent 60%)
 }
 
 .connect h2 {
@@ -696,7 +735,7 @@ body:before {
     right: 15%;
     top: 18%;
     font-size: 40px;
-    color: #9e74dd;
+    color: var(--purple);
     opacity: .6
 }
 
@@ -711,7 +750,7 @@ body:before {
 
 .footer p {
     font-size: 12px;
-    color: #847895
+    color: var(--muted)
 }
 
 .top-button {
@@ -725,8 +764,8 @@ body:before {
     height: 46px;
     border-radius: 50%;
     border: 1px solid var(--line);
-    background: rgba(33, 20, 58, .92);
-    color: #e6d5ff;
+    background: var(--panel2);
+    color: var(--text);
     font-size: 24px;
     font-weight: 700;
     line-height: 1;
@@ -756,7 +795,7 @@ body:before {
     position: fixed;
     inset: 0;
     z-index: 50;
-    background: rgba(4, 2, 10, .92);
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
     backdrop-filter: blur(15px);
     display: flex;
     flex-direction: column;
@@ -783,7 +822,7 @@ body:before {
 }
 
 .image-modal p {
-    color: #d8c5f4;
+    color: var(--text);
     font: italic 13px var(--display)
 }
 
@@ -793,7 +832,7 @@ body:before {
     right: 35px;
     border: 0;
     background: none;
-    color: white;
+    color: var(--text);
     font-size: 40px;
     cursor: pointer
 }
@@ -861,7 +900,7 @@ body:before {
     .menu-toggle span {
         width: 17px;
         height: 1px;
-        background: #d8c5f4
+        background: var(--text)
     }
 
     .nav {
@@ -873,7 +912,7 @@ body:before {
         flex-direction: column;
         gap: 0;
         padding: 12px;
-        background: #0d0919;
+        background: var(--bg);
         border: 1px solid var(--line);
         border-radius: 0 0 14px 14px
     }
@@ -903,51 +942,8 @@ body:before {
         height: 68px
     }
 
-    .header-cta {
-        display: none
-    }
-
-    .menu-toggle {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        background: transparent;
-        border: 1px solid var(--line);
-        border-radius: 9px;
-        padding: 10px
-    }
-
-    .menu-toggle span {
-        width: 17px;
-        height: 1px;
-        background: #d8c5f4
-    }
-
     .nav {
-        position: absolute;
-        top: 68px;
-        left: 0;
-        right: 0;
-        display: none;
-        flex-direction: column;
-        gap: 0;
-        padding: 12px;
-        background: #0d0919;
-        border: 1px solid var(--line);
-        border-radius: 0 0 14px 14px
-    }
-
-    .nav.open {
-        display: flex
-    }
-
-    .nav-link {
-        padding: 13px 10px;
-        font-size: 12px
-    }
-
-    .nav-link.active:after {
-        display: none
+        top: 68px
     }
 
     .hero {
@@ -1035,15 +1031,12 @@ body:before {
         padding: 18px 15px
     }
 
-    .future-panel {
-        padding: 32px 24px
-    }
-
     .future h2 {
         font-size: 39px
     }
 
     .future-panel {
+        padding: 32px 24px;
         flex-direction: column;
         align-items: stretch;
         gap: 30px
@@ -1105,7 +1098,7 @@ body:before {
     padding: 22px;
     border: 1px solid var(--line);
     border-radius: 15px;
-    background: linear-gradient(145deg, #17102a, #0e0a19)
+    background: var(--surface-gradient)
 }
 
 .about-text > .profile-card:first-child {
@@ -1126,7 +1119,7 @@ body:before {
 
 .profile-card dt {
     margin-bottom: 5px;
-    color: #b9a4e4;
+    color: var(--purple);
     font-size: 10px;
     font-weight: 600;
     letter-spacing: .5px

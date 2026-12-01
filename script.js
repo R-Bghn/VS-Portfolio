@@ -1,5 +1,43 @@
 
 /* =========================================
+   THEME SWITCHER
+========================================= */
+
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = themeToggle.querySelector('.theme-icon');
+const themeColor = document.querySelector('meta[name="theme-color"]');
+
+function updateThemeControl(theme) {
+    const isLight = theme === 'light';
+
+    themeIcon.textContent = isLight ? '☾' : '☀';
+    themeToggle.setAttribute(
+        'aria-label',
+        isLight ? 'Switch to dark mode' : 'Switch to light mode'
+    );
+    themeToggle.title =
+        isLight ? 'Switch to dark mode' : 'Switch to light mode';
+    themeColor.setAttribute(
+        'content',
+        isLight ? '#f7f3fc' : '#090611'
+    );
+}
+
+updateThemeControl(document.documentElement.dataset.theme);
+
+themeToggle.addEventListener('click', () => {
+    const nextTheme =
+        document.documentElement.dataset.theme === 'light'
+            ? 'dark'
+            : 'light';
+
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem('portfolio-theme', nextTheme);
+    updateThemeControl(nextTheme);
+});
+
+
+/* =========================================
    1. MOBILE NAVIGATION
 ========================================= */
 

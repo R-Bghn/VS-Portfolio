@@ -14,6 +14,15 @@
     href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      const theme = savedTheme === 'light' || savedTheme === 'dark'
+        ? savedTheme
+        : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
 </head>
 
 <body>
@@ -32,6 +41,8 @@
       <a class="nav-link" href="#interests">Hobbies & Interests</a>
       <a class="nav-link" href="#future">Skills</a>
     </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode"
+      title="Switch theme"><span class="theme-icon" aria-hidden="true">☀</span></button>
     <a class="header-cta" href="#connect">Say Hello <span>↗</span></a>
   </header>
 
